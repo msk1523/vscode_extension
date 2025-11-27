@@ -1,0 +1,274 @@
+{
+  "name": "sparrow-api-client",
+  "displayName": "Sparrow API Client",
+  "description": "API testing tool for VS Code - Test, debug, and manage APIs directly in your editor",
+  "version": "0.1.0",
+  "publisher": "sparrow",
+  "icon": "images/icon.png",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other",
+    "Testing"
+  ],
+  "keywords": [
+    "api",
+    "rest",
+    "http",
+    "testing",
+    "client",
+    "postman",
+    "sparrow"
+  ],
+  "activationEvents": [
+    "onView:sparrow-collections",
+    "onView:sparrow-environments"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "sparrow-explorer",
+          "title": "Sparrow API Client",
+          "icon": "images/sparrow-icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "sparrow-explorer": [
+        {
+          "id": "sparrow-collections",
+          "name": "Collections"
+        },
+        {
+          "id": "sparrow-environments",
+          "name": "Environments"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "sparrow.newRequest",
+        "title": "Sparrow: New Request",
+        "icon": "$(add)"
+      },
+      {
+        "command": "sparrow.sendRequest",
+        "title": "Sparrow: Send Request",
+        "icon": "$(play)"
+      },
+      {
+        "command": "sparrow.saveRequest",
+        "title": "Sparrow: Save Request",
+        "icon": "$(save)"
+      },
+      {
+        "command": "sparrow.deleteRequest",
+        "title": "Sparrow: Delete Request",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "sparrow.duplicateRequest",
+        "title": "Sparrow: Duplicate Request",
+        "icon": "$(copy)"
+      },
+      {
+        "command": "sparrow.newCollection",
+        "title": "Sparrow: New Collection",
+        "icon": "$(new-folder)"
+      },
+      {
+        "command": "sparrow.newFolder",
+        "title": "Sparrow: New Folder",
+        "icon": "$(new-folder)"
+      },
+      {
+        "command": "sparrow.importCollection",
+        "title": "Sparrow: Import Collection",
+        "icon": "$(cloud-download)"
+      },
+      {
+        "command": "sparrow.exportCollection",
+        "title": "Sparrow: Export Collection",
+        "icon": "$(cloud-upload)"
+      },
+      {
+        "command": "sparrow.deleteCollection",
+        "title": "Sparrow: Delete Collection",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "sparrow.newEnvironment",
+        "title": "Sparrow: New Environment",
+        "icon": "$(add)"
+      },
+      {
+        "command": "sparrow.switchEnvironment",
+        "title": "Sparrow: Switch Environment",
+        "icon": "$(check)"
+      },
+      {
+        "command": "sparrow.editEnvironment",
+        "title": "Sparrow: Edit Environment",
+        "icon": "$(edit)"
+      },
+      {
+        "command": "sparrow.deleteEnvironment",
+        "title": "Sparrow: Delete Environment",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "sparrow.refreshCollections",
+        "title": "Sparrow: Refresh Collections",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "sparrow.refreshEnvironments",
+        "title": "Sparrow: Refresh Environments",
+        "icon": "$(refresh)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "sparrow.newCollection",
+          "when": "view == sparrow-collections",
+          "group": "navigation"
+        },
+        {
+          "command": "sparrow.importCollection",
+          "when": "view == sparrow-collections",
+          "group": "navigation"
+        },
+        {
+          "command": "sparrow.refreshCollections",
+          "when": "view == sparrow-collections",
+          "group": "navigation"
+        },
+        {
+          "command": "sparrow.newEnvironment",
+          "when": "view == sparrow-environments",
+          "group": "navigation"
+        },
+        {
+          "command": "sparrow.refreshEnvironments",
+          "when": "view == sparrow-environments",
+          "group": "navigation"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "sparrow.newRequest",
+          "when": "view == sparrow-collections && viewItem == collection",
+          "group": "inline"
+        },
+        {
+          "command": "sparrow.newFolder",
+          "when": "view == sparrow-collections && viewItem == collection",
+          "group": "1_actions@1"
+        },
+        {
+          "command": "sparrow.exportCollection",
+          "when": "view == sparrow-collections && viewItem == collection",
+          "group": "2_export@1"
+        },
+        {
+          "command": "sparrow.deleteCollection",
+          "when": "view == sparrow-collections && viewItem == collection",
+          "group": "3_delete@1"
+        },
+        {
+          "command": "sparrow.newRequest",
+          "when": "view == sparrow-collections && viewItem == folder",
+          "group": "inline"
+        },
+        {
+          "command": "sparrow.deleteRequest",
+          "when": "view == sparrow-collections && viewItem == request",
+          "group": "inline"
+        },
+        {
+          "command": "sparrow.duplicateRequest",
+          "when": "view == sparrow-collections && viewItem == request",
+          "group": "1_actions@1"
+        },
+        {
+          "command": "sparrow.switchEnvironment",
+          "when": "view == sparrow-environments && viewItem == environment",
+          "group": "inline"
+        },
+        {
+          "command": "sparrow.editEnvironment",
+          "when": "view == sparrow-environments && viewItem == environment",
+          "group": "1_actions@1"
+        },
+        {
+          "command": "sparrow.deleteEnvironment",
+          "when": "view == sparrow-environments && viewItem == environment",
+          "group": "2_delete@1"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Sparrow API Client",
+      "properties": {
+        "sparrow.requestTimeout": {
+          "type": "number",
+          "default": 30000,
+          "description": "Request timeout in milliseconds"
+        },
+        "sparrow.followRedirects": {
+          "type": "boolean",
+          "default": true,
+          "description": "Follow HTTP redirects automatically"
+        },
+        "sparrow.validateSSL": {
+          "type": "boolean",
+          "default": true,
+          "description": "Validate SSL certificates"
+        },
+        "sparrow.maxResponseSize": {
+          "type": "number",
+          "default": 10485760,
+          "description": "Maximum response size in bytes (default: 10MB)"
+        },
+        "sparrow.prettyPrintResponse": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically format JSON/XML responses"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src --ext ts",
+    "test": "node ./out/test/runTest.js",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.80.0",
+    "@typescript-eslint/eslint-plugin": "^6.0.0",
+    "@typescript-eslint/parser": "^6.0.0",
+    "@vscode/test-electron": "^2.3.0",
+    "@vscode/vsce": "^2.19.0",
+    "eslint": "^8.40.0",
+    "typescript": "^5.1.0"
+  },
+  "dependencies": {
+    "@types/uuid": "^10.0.0",
+    "axios": "^1.6.0",
+    "uuid": "^13.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sparrowapp-dev/sparrow-vscode-extension"
+  },
+  "license": "Apache-2.0"
+}
